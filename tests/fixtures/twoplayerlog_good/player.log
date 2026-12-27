@@ -1,0 +1,11 @@
+COOP2P|boon_offered|p1|Chamber1|BoonA
+COOP2P|boon_offered|p2|Chamber1|BoonB
+COOP2P|boon_picked|p1|Chamber1|BoonA
+COOP2P|boon_picked|p2|Chamber1|BoonB
+COOP2P|keepsake_picked|p2|Init|HermesKeepsake
+COOP2P|charon_purchase|p1|Shop1|ItemX
+COOP2P|charon_purchase|p2|Shop1|ItemY
+COOP2P|chamber_door_picked|p1|Chamber1|DoorA
+COOP2P|chamber_door_picked|p2|Chamber1|DoorB
+COOP2P|duo_boon_offered|p1|Chamber2|Duo1
+COOP2P|duo_boon_offered|p2|Chamber2|Duo2

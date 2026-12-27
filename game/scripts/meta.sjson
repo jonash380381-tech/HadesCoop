@@ -1,0 +1,10 @@
+{
+	Name = "Coop mod"
+	Library = "HadesCoopGame.dll"
+	Priority = 0
+	Version = "0.5.0"
+	Author = "Uladzislau 'TheNormalnij' Nikalayevich"
+	Localization = [
+		"Localization.sjson"
+	]
+}
