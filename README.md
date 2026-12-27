@@ -12,6 +12,38 @@ Play Hades with a friend on one PC. This mod adds local co-op multiplayer for tw
 
 For online play, use a streaming tool like [Parsec](https://parsec.app/) to share your game session with a remote friend.
 
+## What this fork changes
+
+This fork picks up TheNormalnij's co-op mod and keeps going. Most of the work so far went into one thing: making sure both players get the same game. Version 0.5.0 is a test build for that, and the steps to try it are in `docs/test-sheet-0.5.0.md`.
+
+**Two-player bugs fixed**
+
+- Player 2's super meter, gun ammo and health bar showed Player 1's numbers. They now read Player 2's own data.
+- Invulnerability only protected Player 1 on split flags. It now covers both players.
+- Player 2's weapon equip and bloodstone sounds were silent, and their actions played at the wrong position. Sounds now come from the player who made them.
+- Keepsake lookup could return nothing for Player 1 and always handed Player 2 Player 1's keepsake.
+
+**New options, all off by default**
+
+- Enemy scaling presets (Easy, Normal, Hard) that actually apply their multipliers.
+- A revive timer, so a dead player gets back up after a set time while their partner stays alive.
+- A shared health pool, for players who want one bar instead of two.
+- Player 2 can pick a different keepsake.
+- Revive on clearing a chamber.
+
+**Easier to test and debug**
+
+- A two-player log mode plus `tools/check_two_player_log.lua`, which reads a run log and checks the choices per player.
+- A diagnostics bundle (`tools/collect_diagnostics.sh`) for bug reports.
+- Settings grouped into Co-op and Difficulty sections, with labels in all 11 languages and a check that they fit on screen.
+- A safe mode switch that turns every optional feature off, and a config dump with the active value next to the default.
+- `tools/package_release.sh` builds the release zip.
+- 46 Lua tests, plus a check that every feature is wired into the menu.
+
+**Still needs the real game**
+
+A few things cannot be checked from outside the game: boon picks and duo boon offers for Player 2 (there is no Lua hook for them), the text box layout, and Player 2's respawn position. The test sheet has a step for each.
+
 ## Player guide
 
 ### Requirements
