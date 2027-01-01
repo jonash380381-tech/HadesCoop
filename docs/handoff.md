@@ -3,7 +3,7 @@
 ## Current state
 
 - Version: 0.5.0 (`game/scripts/meta.sjson`, `CMakeLists.txt`, `README.md`).
-- Tests: 44 cases, all pass (`bash tests/run.sh`).
+- Tests: 46 cases, all pass (`bash tests/run.sh`).
 - Static checks: syntax + global access, both pass.
 
 ## Fixed since the last build
