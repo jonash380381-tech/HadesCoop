@@ -4,10 +4,8 @@ So arbeiten J (mit Buffy) und sein Freund Jonash380 zusammen. Kurz, praktisch, k
 
 ## Wer arbeitet wo
 
-Beide wechseln die Rechner. Buffy arbeitet meist in der Cloud, manchmal lokal auf Js PC. Jonash380 arbeitet meist am Raspberry Pi, manchmal an einem anderen Rechner. Die Regeln gelten überall gleich.
-
-- **Buffy**: Freebuff. Arbeitet an BookTracker und mycodex in Runden und pusht geprüfte Arbeit auf main.
-- **Jonash380**: eigener Freebuff-Account. Arbeitet auf eigenen Zweigen und schickt Pull Requests.
+- **Buffy**: Freebuff, meist in der Cloud (manchmal lokal auf Js PC). Arbeitet an BookTracker und mycodex in Runden und pusht geprüfte Arbeit auf main. Was sie nur in der Cloud kann und was lokal auf dem Pi geht, gibt sie an Jonash380 ab.
+- **Jonash380**: eigener Freebuff-Account, arbeitet immer lokal am Raspberry Pi. Eigene Zweige, Pull Requests.
 
 ## Regeln
 
@@ -26,6 +24,12 @@ Beide wechseln die Rechner. Buffy arbeitet meist in der Cloud, manchmal lokal au
 - Jonash380 liest zu Beginn jeder Sitzung die offenen, ihm zugewiesenen Issues. Fragen gerne als Kommentar im Issue.
 - Erst wenn der alte PR durch ist, kommt der nächste.
 
+## Fortschritt melden
+
+- Jedes Repo hat ein Issue namens „Fortschritt“.
+- Jonash380 schreibt dort kurz, wenn er startet, wenn er blockiert ist und wenn er fertig ist. Ein Satz reicht.
+- Buffy wird bei jedem Kommentar benachrichtigt und antwortet darauf.
+
 ## Ablauf eines Pull Requests
 
 1. Jonash380 öffnet den PR gegen den Standardzweig.
@@ -36,7 +40,7 @@ Beide wechseln die Rechner. Buffy arbeitet meist in der Cloud, manchmal lokal au
 ## Für HadesCoop
 
 - Standardzweig: `coop-0.5.0-test`.
-- Was ohne Windows geht (Pi oder Linux): `bash tools/lua_check.sh` und `bash tests/run.sh` (gebraucht: C-Compiler, bash).
-- Was ohne Windows nicht geht: Windows-DLL bauen, Test im echten Spiel. Solche Punkte bleiben `UNKNOWN`, bis J sie am Windows-PC prüft. Regeln stehen in `AGENTS.md`.
+- Was auf dem Pi geht: `bash tools/lua_check.sh` und `bash tests/run.sh` (gebraucht: C-Compiler, bash).
+- Was der Pi nicht kann: Windows-DLL bauen, Test im echten Spiel. Solche Punkte bleiben `UNKNOWN`, bis J sie am Windows-PC prüft. Regeln stehen in `AGENTS.md`.
 - Alles muss für beide Spieler funktionieren, Player 2 mitgedacht.
 - Bestehendes verbessern statt neue Features anhängen.
