@@ -1,6 +1,6 @@
 # Test Coverage
 
-Lua tests live in `tests/cases/`. Total: 46 cases, all pass (`bash tests/run.sh`).
+Lua tests live in `tests/cases/`. Total: 49 cases, all pass (`bash tests/run.sh`).
 
 ## Tested modules
 

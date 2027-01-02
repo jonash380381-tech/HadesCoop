@@ -34,7 +34,7 @@ In-game behaviour can only be verified on J's Windows PC with Hades running. Tha
 
 - Everything must work for both players. Whenever you touch a hook, a getter, an UI element, a menu option or an audio path, check the Player 2 path too. A fix that only works for Player 1 is incomplete.
 - New options are off by default, so a default run behaves like plain co-op. Safe mode must keep turning every optional feature off; if you add an option, wire it into Safe mode and the config dump.
-- Menu changes are kept in memory only and apply to the next run; `config.lua` holds the defaults after a restart. This is intended behaviour, not a bug.
+- Menu changes apply to the next run and are saved in `game/scripts/CoopUserConfig.txt`; `config.lua` holds the defaults. The file can be deleted to reset saved settings.
 - Keep existing config keys and table layout in `config.lua`. Change values only; add new keys with a default that keeps the game unchanged.
 - Menu labels must exist in all 11 languages in `Localization.sjson`. A length guard checks that labels fit on screen; new or longer labels need that check to stay green.
 - Lua is 5.2. Do not add new globals. `tools/lua_globals_check.lua` enforces this; existing globals are listed there.

@@ -38,7 +38,7 @@ This fork picks up TheNormalnij's co-op mod and keeps going. Most of the work so
 - Settings grouped into Co-op and Difficulty sections, with labels in all 11 languages and a check that they fit on screen.
 - A safe mode switch that turns every optional feature off, and a config dump with the active value next to the default.
 - `tools/package_release.sh` builds the release zip.
-- 46 Lua tests, plus a check that every feature is wired into the menu.
+- 49 Lua tests, plus a check that every feature is wired into the menu.
 
 **Still needs the real game**
 
@@ -78,7 +78,7 @@ Press **Settings** on the Co-op screen to open the settings page. There you can 
 - **Enemy scaling** (`EnemyScaling.Enabled`): turn enemy scaling on or off for two players.
 - **Enemy health** and **Enemy damage** (`EnemyScaling.EnemyHealthMultiplier`, `EnemyScaling.EnemyDamageMultiplier`): cycle through `x1.0`, `x1.25`, `x1.5`, and `x2.0`.
 
-The settings page shows the current loot mode (`LootDelivery`). To change the loot mode, edit `config.lua`. Changes made in the menu apply to the next run. They are kept in memory only. After you restart Hades, the values in `config.lua` apply again.
+The settings page shows the current loot mode (`LootDelivery`). To change the loot mode, edit `config.lua`. Changes made in the menu apply to the next run. They are saved in `game/scripts/CoopUserConfig.txt` and loaded again when Hades starts. To reset them, close Hades and delete that file.
 
 During a run, press **F8** to turn the `P1` and `P2` labels above the heroes on or off. This changes `TextAbovePlayersEnabled` for the current session.
 
@@ -96,7 +96,7 @@ Set `LootDelivery` in `game/scripts/config.lua`:
 
 ### Configuration
 
-Edit `game/scripts/config.lua` to set the defaults. Many display and enemy scaling values can also be changed in the Co-op settings menu without editing the file. Menu changes are kept in memory only; `config.lua` is the default after Hades restarts. Keep the table layout and change values only.
+Edit `game/scripts/config.lua` to set the defaults. Many display and enemy scaling values can also be changed in the Co-op settings menu without editing the file. Menu changes are saved in `game/scripts/CoopUserConfig.txt`; `config.lua` holds the defaults. Keep the table layout and change values only.
 
 | Option | Default | Meaning |
 |---|---|---|
@@ -139,7 +139,7 @@ Outline defaults:
 - **"Both players use the same device":** use two different gamepads, or keyboard and mouse for Player 1 and a gamepad for Player 2.
 - **Loot is not duplicated:** check `LootDelivery = "RoomDuplicated"`. For Chaos boons, also set `RoomDuplicatedDelivery.DuplicateChaosBoon = true`.
 - **No P1/P2 labels or outlines:** check the Co-op settings menu, or `Player1HasOutline`, `Player2HasOutline`, and `TextAbovePlayersEnabled` in `config.lua`. During a run, press `F8` to turn the labels on or off.
-- **Menu settings reset after restart:** the Co-op settings menu keeps changes in memory only. Edit `config.lua` to change the defaults.
+- **Menu settings after restart:** the Co-op settings menu saves changes in `game/scripts/CoopUserConfig.txt`. To reset saved settings, close Hades and delete that file. Edit `config.lua` to change the defaults.
 - **Save error:** the mod prints `COOP: The game wasn't saved` if a save fails. Try Save and Quit again. Do not close Hades while it saves.
 - **Online play does not work:** host the game in Parsec and let the friend join the stream. Each player still needs their own input device.
 
