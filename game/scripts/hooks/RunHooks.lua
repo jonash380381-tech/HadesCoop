@@ -381,7 +381,7 @@ function RunHooks.RestoreUnlockRoomExitsWrapHook(baseFun, run, room)
     for playerId = 2, CoopPlayers.GetPlayersCount() do
         CoopPlayers.RestoreSavedHero(playerId)
         local hero = CoopPlayers.GetHero(playerId)
-        if hero and not hero.IsDead then
+        if hero and not hero.IsDead and type(hero.ObjectId) == "number" then
             Teleport { Id = hero.ObjectId, DestinationId = spawnPoint }
         end
     end

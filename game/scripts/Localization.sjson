@@ -327,6 +327,46 @@
                     Id = "CoopMenu_Keepsake"
                     DisplayName = "Keepsake select"
                 },
+                {
+                    Id = "CoopMenu_Aspect"
+                    DisplayName = "Aspect select"
+                },
+                {
+                    Id = "CoopMenu_Weapon"
+                    DisplayName = "P2 weapon"
+                },
+                {
+                    Id = "CoopMenu_WeaponSword"
+                    DisplayName = "Sword"
+                },
+                {
+                    Id = "CoopMenu_WeaponSpear"
+                    DisplayName = "Spear"
+                },
+                {
+                    Id = "CoopMenu_WeaponShield"
+                    DisplayName = "Shield"
+                },
+                {
+                    Id = "CoopMenu_WeaponBow"
+                    DisplayName = "Bow"
+                },
+                {
+                    Id = "CoopMenu_WeaponFist"
+                    DisplayName = "Fists"
+                },
+                {
+                    Id = "CoopMenu_WeaponGun"
+                    DisplayName = "Gun"
+                },
+                {
+                    Id = "CoopMenu_AspectValue"
+                    DisplayName = "P2 aspect"
+                },
+                {
+                    Id = "CoopMenu_Default"
+                    DisplayName = "Default"
+                },
                                 {
                     Id = "CoopMenu_SectionCoop"
                     DisplayName = "Co-op"
@@ -675,6 +715,46 @@
                 {
                     Id = "CoopMenu_Keepsake"
                     DisplayName = "Keepsake select"
+                },
+                {
+                    Id = "CoopMenu_Aspect"
+                    DisplayName = "Aspect select"
+                },
+                {
+                    Id = "CoopMenu_Weapon"
+                    DisplayName = "P2 weapon"
+                },
+                {
+                    Id = "CoopMenu_WeaponSword"
+                    DisplayName = "Sword"
+                },
+                {
+                    Id = "CoopMenu_WeaponSpear"
+                    DisplayName = "Spear"
+                },
+                {
+                    Id = "CoopMenu_WeaponShield"
+                    DisplayName = "Shield"
+                },
+                {
+                    Id = "CoopMenu_WeaponBow"
+                    DisplayName = "Bow"
+                },
+                {
+                    Id = "CoopMenu_WeaponFist"
+                    DisplayName = "Fists"
+                },
+                {
+                    Id = "CoopMenu_WeaponGun"
+                    DisplayName = "Gun"
+                },
+                {
+                    Id = "CoopMenu_AspectValue"
+                    DisplayName = "P2 aspect"
+                },
+                {
+                    Id = "CoopMenu_Default"
+                    DisplayName = "Default"
                 },
                                 {
                     Id = "CoopMenu_SectionCoop"
@@ -1025,6 +1105,46 @@
                     Id = "CoopMenu_Keepsake"
                     DisplayName = "Keepsake select"
                 },
+                {
+                    Id = "CoopMenu_Aspect"
+                    DisplayName = "Aspect select"
+                },
+                {
+                    Id = "CoopMenu_Weapon"
+                    DisplayName = "P2 weapon"
+                },
+                {
+                    Id = "CoopMenu_WeaponSword"
+                    DisplayName = "Sword"
+                },
+                {
+                    Id = "CoopMenu_WeaponSpear"
+                    DisplayName = "Spear"
+                },
+                {
+                    Id = "CoopMenu_WeaponShield"
+                    DisplayName = "Shield"
+                },
+                {
+                    Id = "CoopMenu_WeaponBow"
+                    DisplayName = "Bow"
+                },
+                {
+                    Id = "CoopMenu_WeaponFist"
+                    DisplayName = "Fists"
+                },
+                {
+                    Id = "CoopMenu_WeaponGun"
+                    DisplayName = "Gun"
+                },
+                {
+                    Id = "CoopMenu_AspectValue"
+                    DisplayName = "P2 aspect"
+                },
+                {
+                    Id = "CoopMenu_Default"
+                    DisplayName = "Default"
+                },
                                 {
                     Id = "CoopMenu_SectionCoop"
                     DisplayName = "Co-op"
@@ -1373,6 +1493,46 @@
                 {
                     Id = "CoopMenu_Keepsake"
                     DisplayName = "Keepsake select"
+                },
+                {
+                    Id = "CoopMenu_Aspect"
+                    DisplayName = "Aspect select"
+                },
+                {
+                    Id = "CoopMenu_Weapon"
+                    DisplayName = "P2 weapon"
+                },
+                {
+                    Id = "CoopMenu_WeaponSword"
+                    DisplayName = "Sword"
+                },
+                {
+                    Id = "CoopMenu_WeaponSpear"
+                    DisplayName = "Spear"
+                },
+                {
+                    Id = "CoopMenu_WeaponShield"
+                    DisplayName = "Shield"
+                },
+                {
+                    Id = "CoopMenu_WeaponBow"
+                    DisplayName = "Bow"
+                },
+                {
+                    Id = "CoopMenu_WeaponFist"
+                    DisplayName = "Fists"
+                },
+                {
+                    Id = "CoopMenu_WeaponGun"
+                    DisplayName = "Gun"
+                },
+                {
+                    Id = "CoopMenu_AspectValue"
+                    DisplayName = "P2 aspect"
+                },
+                {
+                    Id = "CoopMenu_Default"
+                    DisplayName = "Default"
                 },
                                 {
                     Id = "CoopMenu_SectionCoop"
@@ -1723,6 +1883,46 @@
                     Id = "CoopMenu_Keepsake"
                     DisplayName = "Keepsake select"
                 },
+                {
+                    Id = "CoopMenu_Aspect"
+                    DisplayName = "Aspect select"
+                },
+                {
+                    Id = "CoopMenu_Weapon"
+                    DisplayName = "P2 weapon"
+                },
+                {
+                    Id = "CoopMenu_WeaponSword"
+                    DisplayName = "Sword"
+                },
+                {
+                    Id = "CoopMenu_WeaponSpear"
+                    DisplayName = "Spear"
+                },
+                {
+                    Id = "CoopMenu_WeaponShield"
+                    DisplayName = "Shield"
+                },
+                {
+                    Id = "CoopMenu_WeaponBow"
+                    DisplayName = "Bow"
+                },
+                {
+                    Id = "CoopMenu_WeaponFist"
+                    DisplayName = "Fists"
+                },
+                {
+                    Id = "CoopMenu_WeaponGun"
+                    DisplayName = "Gun"
+                },
+                {
+                    Id = "CoopMenu_AspectValue"
+                    DisplayName = "P2 aspect"
+                },
+                {
+                    Id = "CoopMenu_Default"
+                    DisplayName = "Default"
+                },
                                 {
                     Id = "CoopMenu_SectionCoop"
                     DisplayName = "Co-op"
@@ -2071,6 +2271,46 @@
                 {
                     Id = "CoopMenu_Keepsake"
                     DisplayName = "Keepsake select"
+                },
+                {
+                    Id = "CoopMenu_Aspect"
+                    DisplayName = "Aspect select"
+                },
+                {
+                    Id = "CoopMenu_Weapon"
+                    DisplayName = "P2 weapon"
+                },
+                {
+                    Id = "CoopMenu_WeaponSword"
+                    DisplayName = "Sword"
+                },
+                {
+                    Id = "CoopMenu_WeaponSpear"
+                    DisplayName = "Spear"
+                },
+                {
+                    Id = "CoopMenu_WeaponShield"
+                    DisplayName = "Shield"
+                },
+                {
+                    Id = "CoopMenu_WeaponBow"
+                    DisplayName = "Bow"
+                },
+                {
+                    Id = "CoopMenu_WeaponFist"
+                    DisplayName = "Fists"
+                },
+                {
+                    Id = "CoopMenu_WeaponGun"
+                    DisplayName = "Gun"
+                },
+                {
+                    Id = "CoopMenu_AspectValue"
+                    DisplayName = "P2 aspect"
+                },
+                {
+                    Id = "CoopMenu_Default"
+                    DisplayName = "Default"
                 },
                                 {
                     Id = "CoopMenu_SectionCoop"
@@ -2421,6 +2661,46 @@
                     Id = "CoopMenu_Keepsake"
                     DisplayName = "Keepsake select"
                 },
+                {
+                    Id = "CoopMenu_Aspect"
+                    DisplayName = "Aspect select"
+                },
+                {
+                    Id = "CoopMenu_Weapon"
+                    DisplayName = "P2 weapon"
+                },
+                {
+                    Id = "CoopMenu_WeaponSword"
+                    DisplayName = "Sword"
+                },
+                {
+                    Id = "CoopMenu_WeaponSpear"
+                    DisplayName = "Spear"
+                },
+                {
+                    Id = "CoopMenu_WeaponShield"
+                    DisplayName = "Shield"
+                },
+                {
+                    Id = "CoopMenu_WeaponBow"
+                    DisplayName = "Bow"
+                },
+                {
+                    Id = "CoopMenu_WeaponFist"
+                    DisplayName = "Fists"
+                },
+                {
+                    Id = "CoopMenu_WeaponGun"
+                    DisplayName = "Gun"
+                },
+                {
+                    Id = "CoopMenu_AspectValue"
+                    DisplayName = "P2 aspect"
+                },
+                {
+                    Id = "CoopMenu_Default"
+                    DisplayName = "Default"
+                },
                                 {
                     Id = "CoopMenu_SectionCoop"
                     DisplayName = "Co-op"
@@ -2769,6 +3049,46 @@
                 {
                     Id = "CoopMenu_Keepsake"
                     DisplayName = "Keepsake select"
+                },
+                {
+                    Id = "CoopMenu_Aspect"
+                    DisplayName = "Aspect select"
+                },
+                {
+                    Id = "CoopMenu_Weapon"
+                    DisplayName = "P2 weapon"
+                },
+                {
+                    Id = "CoopMenu_WeaponSword"
+                    DisplayName = "Sword"
+                },
+                {
+                    Id = "CoopMenu_WeaponSpear"
+                    DisplayName = "Spear"
+                },
+                {
+                    Id = "CoopMenu_WeaponShield"
+                    DisplayName = "Shield"
+                },
+                {
+                    Id = "CoopMenu_WeaponBow"
+                    DisplayName = "Bow"
+                },
+                {
+                    Id = "CoopMenu_WeaponFist"
+                    DisplayName = "Fists"
+                },
+                {
+                    Id = "CoopMenu_WeaponGun"
+                    DisplayName = "Gun"
+                },
+                {
+                    Id = "CoopMenu_AspectValue"
+                    DisplayName = "P2 aspect"
+                },
+                {
+                    Id = "CoopMenu_Default"
+                    DisplayName = "Default"
                 },
                                 {
                     Id = "CoopMenu_SectionCoop"
@@ -3119,6 +3439,46 @@
                     Id = "CoopMenu_Keepsake"
                     DisplayName = "Keepsake select"
                 },
+                {
+                    Id = "CoopMenu_Aspect"
+                    DisplayName = "Aspect select"
+                },
+                {
+                    Id = "CoopMenu_Weapon"
+                    DisplayName = "P2 weapon"
+                },
+                {
+                    Id = "CoopMenu_WeaponSword"
+                    DisplayName = "Sword"
+                },
+                {
+                    Id = "CoopMenu_WeaponSpear"
+                    DisplayName = "Spear"
+                },
+                {
+                    Id = "CoopMenu_WeaponShield"
+                    DisplayName = "Shield"
+                },
+                {
+                    Id = "CoopMenu_WeaponBow"
+                    DisplayName = "Bow"
+                },
+                {
+                    Id = "CoopMenu_WeaponFist"
+                    DisplayName = "Fists"
+                },
+                {
+                    Id = "CoopMenu_WeaponGun"
+                    DisplayName = "Gun"
+                },
+                {
+                    Id = "CoopMenu_AspectValue"
+                    DisplayName = "P2 aspect"
+                },
+                {
+                    Id = "CoopMenu_Default"
+                    DisplayName = "Default"
+                },
                                 {
                     Id = "CoopMenu_SectionCoop"
                     DisplayName = "Co-op"
@@ -3468,6 +3828,46 @@
                     Id = "CoopMenu_Keepsake"
                     DisplayName = "Keepsake select"
                 },
+                {
+                    Id = "CoopMenu_Aspect"
+                    DisplayName = "Aspect select"
+                },
+                {
+                    Id = "CoopMenu_Weapon"
+                    DisplayName = "P2 weapon"
+                },
+                {
+                    Id = "CoopMenu_WeaponSword"
+                    DisplayName = "Sword"
+                },
+                {
+                    Id = "CoopMenu_WeaponSpear"
+                    DisplayName = "Spear"
+                },
+                {
+                    Id = "CoopMenu_WeaponShield"
+                    DisplayName = "Shield"
+                },
+                {
+                    Id = "CoopMenu_WeaponBow"
+                    DisplayName = "Bow"
+                },
+                {
+                    Id = "CoopMenu_WeaponFist"
+                    DisplayName = "Fists"
+                },
+                {
+                    Id = "CoopMenu_WeaponGun"
+                    DisplayName = "Gun"
+                },
+                {
+                    Id = "CoopMenu_AspectValue"
+                    DisplayName = "P2 aspect"
+                },
+                {
+                    Id = "CoopMenu_Default"
+                    DisplayName = "Default"
+                },
                                 {
                     Id = "CoopMenu_SectionCoop"
                     DisplayName = "Co-op"
@@ -3816,6 +4216,46 @@
                 {
                     Id = "CoopMenu_Keepsake"
                     DisplayName = "Keepsake select"
+                },
+                {
+                    Id = "CoopMenu_Aspect"
+                    DisplayName = "Aspect select"
+                },
+                {
+                    Id = "CoopMenu_Weapon"
+                    DisplayName = "P2 weapon"
+                },
+                {
+                    Id = "CoopMenu_WeaponSword"
+                    DisplayName = "Sword"
+                },
+                {
+                    Id = "CoopMenu_WeaponSpear"
+                    DisplayName = "Spear"
+                },
+                {
+                    Id = "CoopMenu_WeaponShield"
+                    DisplayName = "Shield"
+                },
+                {
+                    Id = "CoopMenu_WeaponBow"
+                    DisplayName = "Bow"
+                },
+                {
+                    Id = "CoopMenu_WeaponFist"
+                    DisplayName = "Fists"
+                },
+                {
+                    Id = "CoopMenu_WeaponGun"
+                    DisplayName = "Gun"
+                },
+                {
+                    Id = "CoopMenu_AspectValue"
+                    DisplayName = "P2 aspect"
+                },
+                {
+                    Id = "CoopMenu_Default"
+                    DisplayName = "Default"
                 },
                                 {
                     Id = "CoopMenu_SectionCoop"

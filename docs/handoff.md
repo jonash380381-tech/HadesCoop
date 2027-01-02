@@ -3,7 +3,7 @@
 ## Current state
 
 - Version: 0.5.0 (`game/scripts/meta.sjson`, `CMakeLists.txt`, `README.md`).
-- Tests: 46 cases, all pass (`bash tests/run.sh`).
+- Tests: 49 cases, all pass (`bash tests/run.sh`).
 - Static checks: syntax + global access, both pass.
 
 ## Fixed since the last build
@@ -14,12 +14,12 @@ See `CHANGELOG.md` and `docs/release-notes-0.5.0.md`. Highlights: two-player aud
 
 - Fixed and tested: player 2 keepsake, super meter, gun UI, invulnerability, audio, ReviveOnClear, chooser, death/respawn logic.
 - Needs the game: in-game checks in `docs/coop-test-checklist.md` and `docs/test-sheet-0.5.0.md`.
-- Deferred: WP11 C++ cleanup in `PlayerManagerExtension.cpp`.
+- Needs Windows build and game check: WP11 C++ cleanup in `PlayerManagerExtension.cpp` (raw delete removed; slot-only removal; small leak).
 
 ## Open items that need the real game
 
-- In-game checks in `docs/coop-test-checklist.md` sections 1-12.
-- WP11 C++ cleanup in `PlayerManagerExtension.cpp` (raw delete) needs Hades symbol research.
+- In-game checks in `docs/coop-test-checklist.md` sections 1-13.
+- WP11 C++ cleanup: raw delete removed because no verified Hades remove-player symbol exists. Slot is cleared and the Player object leaks. Needs Windows build and in-game leave/rejoin check.
 - Enemy projectile and allied-summon scaling (unverified).
 - `DestroyTextBox` with hero anchor (unverified).
 - Label fit in the real menu (length guard is in place).

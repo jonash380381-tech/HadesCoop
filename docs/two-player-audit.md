@@ -79,9 +79,37 @@
 |---|---|---|---|
 | CoopContext.cpp | CreatePlayer | Picks last free player slot | reverted (no compile check available) |
 | CoopContext.cpp | CreatePlayerUnit | Clones base player 1 unit for new player | correct (player 1 is the template) |
-| PlayerManagerExtension.cpp | RemovePlayer | Raw delete of player | deferred (WP11) |
+| PlayerManagerExtension.cpp | RemovePlayer | Clears the player slot | changed: no raw delete (WP11); small leak; needs Windows build + game check |
 | PlayerManagerExtension.cpp | CreatePlayer | Assigns controller 1 to every player | needs game (controller routing) |
 | LuaFunctionDefs.cpp | all | Uses player index arg | correct |
+
+## Follow-ups (1-6, 10)
+
+1. WP11 C++ cleanup: raw delete removed. No verified Hades remove-player symbol exists; slot is cleared and the Player object leaks. Needs Windows build + game check.
+2. Enemy projectile scaling: damage already scaled in DamageHooks; summon scaling skipped (allied units). Needs in-game check.
+3. Duo boon offers: handled in MenuHooks (ShowAwardMenu wrap). Needs in-game check.
+4. Player 2 aspect/weapon: AspectSelection module and menu toggle added; locked aspects and mid-run change need the game.
+5. Save/resume two-player run: not implemented.
+6. Boss balance: Hydra/Hades hooks present; needs in-game tuning.
+10. Log checker: tools/check_player_log.lua; counts added.
+
+## C++ status on this machine
+
+No C++ file was compiled or run here. All C++ files are unchecked.
+
+Files to check in game:
+- game/src/main.cpp
+- game/src/CoopContext.cpp
+- game/src/HookTable.cpp
+- game/src/extensions/PlayerManagerExtension.cpp
+- game/src/extensions/LuaFunctionDefs.cpp
+
+J must run:
+1. Build with MSVC (see tools/cpp_syntax_check.md).
+2. Load the mod in Hades.
+3. Create and remove a second player; check no crash.
+4. Assign a gamepad to player 2; check player 2 moves.
+5. Check the log for missing symbols.
 
 ## Open in-game steps
 

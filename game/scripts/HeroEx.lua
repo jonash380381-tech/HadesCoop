@@ -14,6 +14,9 @@ local HeroEx = {}
 ---@return string
 function HeroEx.GetGiftAndAssist(hero)
     local currentGift, currentAssist
+    if type(hero) ~= "table" or type(hero.Traits) ~= "table" then
+        return currentGift, currentAssist
+    end
     for _, trait in pairs(hero.Traits) do
         if not trait.InheritFrom then
             goto continue
@@ -35,6 +38,9 @@ end
 ---@param hero table
 ---@return string?
 function HeroEx.GetWeapon(hero)
+    if type(hero) ~= "table" or type(hero.Weapons) ~= "table" then
+        return nil
+    end
     for _, name in pairs(WeaponSets.HeroMeleeWeapons) do
         if hero.Weapons[name] then
             return name
@@ -58,6 +64,9 @@ function HeroEx.GetHeroWeaponFull(hero)
     -- Use the first weapon aspect by default
     local weaponIndex = 1
 
+    if type(WeaponUpgradeData) ~= "table" or type(WeaponUpgradeData[weaponName]) ~= "table" then
+        return weaponName, weaponIndex
+    end
     for index in pairs(WeaponUpgradeData[weaponName]) do
         local weaponData = WeaponUpgradeData[weaponName][index]
         local trait = hero.TraitDictionary[weaponData.TraitName or weaponData.RequiredInvestmentTraitName]
@@ -78,6 +87,28 @@ end
 ---@field weaponName string
 ---@field weaponVariant number
 
+-- Returns the aspect index when it is valid and unlocked, else nil (use default).
+local function GetValidWeaponVariant(weaponName, weaponVariant)
+    if type(weaponName) ~= "string" or type(weaponVariant) ~= "number" then
+        return nil
+    end
+    local index = math.floor(weaponVariant)
+    if index < 1 then
+        return nil
+    end
+    local upgrades = type(WeaponUpgradeData) == "table" and WeaponUpgradeData[weaponName]
+    if type(upgrades) ~= "table" or type(upgrades[index]) ~= "table" then
+        return nil
+    end
+    if type(IsWeaponUpgradeUnlocked) == "function" and not IsWeaponUpgradeUnlocked(weaponName, index) then
+        return nil
+    end
+    if type(GameState) ~= "table" or type(GameState.LastWeaponUpgradeData) ~= "table" then
+        return nil
+    end
+    return index
+end
+
 ---@param args ICreateFreshHeroArgs
 function HeroEx.CreateFreshHero(args)
     local hero = CreateNewHero(nil, { WeaponName = args.weaponName })
@@ -97,7 +128,19 @@ function HeroEx.CreateFreshHero(args)
         EquipKeepsake(hero, args.keepsake, { SkipNewTraitHighlight = true })
         EquipAssist(hero, args.assist, { SkipNewTraitHighlight = true })
 
-        EquipWeaponUpgrade(hero, { SkipTraitHighlight = true })
+        local variant = GetValidWeaponVariant(args.weaponName, args.weaponVariant)
+        local previous
+        if variant then
+            previous = GameState.LastWeaponUpgradeData[args.weaponName]
+            GameState.LastWeaponUpgradeData[args.weaponName] = { Index = variant }
+        end
+        local ok, err = pcall(EquipWeaponUpgrade, hero, { SkipTraitHighlight = true })
+        if variant then
+            GameState.LastWeaponUpgradeData[args.weaponName] = previous
+        end
+        if not ok then
+            error(err)
+        end
         InitHeroLastStands(hero)
 
         hero.MaxHealth = hero.MaxHealth +

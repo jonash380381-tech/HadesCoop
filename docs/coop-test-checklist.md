@@ -99,7 +99,7 @@ Do these checks with both heroes alive and `LootDelivery = "RoomDuplicated"`.
    - Note: setting names and ON/OFF values now use the 11 supported languages. If a language shows a raw key, write down the key and the language.
    - Config hardening: if `config.lua` is missing or empty, the mod must not crash and must use defaults. Verify by temporarily renaming `config.lua`.
 2. Set labels ON and P1/P2 outlines OFF in Settings, then start a run.
-   - Expected: in the next run, `P1`/`P2` labels show above both heroes and both outlines are off. After you restart Hades, all settings are back to the values in `config.lua` (menu changes are not saved).
+   - Expected: in the next run, `P1`/`P2` labels show above both heroes and both outlines are off. After you restart Hades, the menu settings are still kept in `game/scripts/CoopUserConfig.txt`.
 3. During a fight, press **F8** three times (OFF, ON, OFF) with both heroes alive.
    - Expected: labels turn off and on for both heroes. Each ON shows one label per hero (no duplicates). No Lua error. If a label stays behind or duplicates, write down the step and log text.
 4. Open Settings, change the enemy multipliers, and use Back and Cancel.
@@ -140,6 +140,21 @@ Do these checks with both heroes alive and `LootDelivery = "RoomDuplicated"`.
 3. If a localization key is missing in the chosen language, the game must fall back to English instead of showing the key or crashing.
    - Expected: English text appears; no crash.
 
+## 13. Player 2 weapon and aspect (aspect selection)
+
+1. On the main Co-op screen, open Settings. Turn `Aspect select` ON. Set `P2 weapon` to the same weapon Player 1 will use. Set `P2 aspect` to another unlocked aspect, for example 2.
+   - Expected: the labels show readable names (for example `P2 weapon: Sword`) and the aspect number.
+2. Start a run with Player 1 using a known weapon and aspect, for example the Stygian Blade with Aspect of Nemesis. Write down Player 1's aspect.
+   - Expected: Player 2 has the chosen weapon and aspect. Player 1 still has their original aspect. No Lua error.
+3. Open the trait list for both heroes.
+   - Expected: Player 2 has the chosen aspect trait. Player 1 has their original aspect trait.
+4. Attack with both heroes, then clear a room and go to the next room.
+   - Expected: each hero keeps their own aspect. Player 1's aspect stays unchanged.
+5. Return to the main menu. Set `P2 aspect` to a locked aspect, if one is available. Start a new run.
+   - Expected: Player 2 gets the game's current aspect for that weapon. No crash. Player 1's aspect is unchanged.
+6. Search the log for `HeroEx`, `RunHooks`, and `attempt to index`.
+   - Expected: no new Lua errors.
+
 ## Test record
 
 | Step | Pass / Fail | Notes (error text, hero, room) |
@@ -156,3 +171,4 @@ Do these checks with both heroes alive and `LootDelivery = "RoomDuplicated"`.
 | 10 | | |
 | 11 | | |
 | 12 | | |
+| 13 | | |

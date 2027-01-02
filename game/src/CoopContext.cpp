@@ -99,8 +99,9 @@ bool CoopContext::RemovePlayer(size_t playerIndex) {
     if (!playerManager.HasPlayer(playerIndex))
         return false;
 
-    playerManager.RemovePlayer(playerIndex);
+    // Remove the unit first: it needs the player slot. Then clear the slot.
     RemovePlayerUnit(playerIndex);
+    playerManager.RemovePlayer(playerIndex);
 
     return true;
 }

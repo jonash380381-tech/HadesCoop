@@ -17,12 +17,30 @@ local ReviveTimer = ModRequire "ReviveTimer.lua"
 local SharedHealthPool = ModRequire "SharedHealthPool.lua"
 ---@type KeepsakeSelection
 local KeepsakeSelection = ModRequire "KeepsakeSelection.lua"
+---@type AspectSelection
+local AspectSelection = ModRequire "AspectSelection.lua"
 local SafeMode = ModRequire "SafeMode.lua"
 local ConfigDump = ModRequire "ConfigDump.lua"
 ---@type MenuSections
 local MenuSections = ModRequire "MenuSections.lua"
+---@type ConfigStore
+local ConfigStore = ModRequire "ConfigStore.lua"
+
+local savedConfig = ConfigStore.Load(ConfigStore.DefaultPath())
+if savedConfig then
+    ConfigStore.Apply(Config, savedConfig)
+end
 
 local ENEMY_MULTIPLIER_OPTIONS = { 1.0, 1.25, 1.5, 2.0 }
+local DEFAULT_WEAPONS = {
+    { id = "SwordWeapon", key = "CoopMenu_WeaponSword" },
+    { id = "SpearWeapon", key = "CoopMenu_WeaponSpear" },
+    { id = "ShieldWeapon", key = "CoopMenu_WeaponShield" },
+    { id = "BowWeapon", key = "CoopMenu_WeaponBow" },
+    { id = "FistWeapon", key = "CoopMenu_WeaponFist" },
+    { id = "GunWeapon", key = "CoopMenu_WeaponGun" },
+}
+local ASPECT_COUNT = 4
 local MAIN_SCREEN_DEFINITIONS = "../Mods/TN_CoopMod/ControllerSelectionMenuScreen.sjson"
 local SETTINGS_SCREEN_DEFINITIONS = "../Mods/TN_CoopMod/CoopSettingsMenuScreen.sjson"
 
@@ -64,6 +82,18 @@ local function OnOff(value)
     return GetDisplayName { Text = "CoopMenu_Off" }
 end
 
+local function GetWeaponLabel(value)
+    if type(value) ~= "string" or value == "" then
+        return GetDisplayName { Text = "CoopMenu_Default" }
+    end
+    for _, weapon in ipairs(DEFAULT_WEAPONS) do
+        if weapon.id == value then
+            return GetDisplayName { Text = weapon.key }
+        end
+    end
+    return value
+end
+
 local function FormatMultiplier(value)
     if not ScalingUtils.IsValidMultiplier(value) then
         value = 1.0
@@ -79,6 +109,38 @@ local function NextMultiplier(current)
         end
     end
     return ENEMY_MULTIPLIER_OPTIONS[1]
+end
+
+local function GetWeaponOptions()
+    if type(WeaponSets) == "table" and type(WeaponSets.HeroMeleeWeapons) == "table" and #WeaponSets.HeroMeleeWeapons > 0 then
+        return WeaponSets.HeroMeleeWeapons
+    end
+    local out = {}
+    for i, weapon in ipairs(DEFAULT_WEAPONS) do
+        out[i] = weapon.id
+    end
+    return out
+end
+
+local function NextWeapon(current)
+    local options = GetWeaponOptions()
+    if type(current) ~= "string" or current == "" then
+        return options[1]
+    end
+    for i, weapon in ipairs(options) do
+        if weapon == current then
+            return options[i + 1] or ""
+        end
+    end
+    return options[1]
+end
+
+local function NextAspect(current)
+    current = tonumber(current) or 1
+    if current < 1 or current > ASPECT_COUNT then
+        return 1
+    end
+    return (math.floor(current) % ASPECT_COUNT) + 1
 end
 
 local function GetEnemyScalingConfig()
@@ -175,6 +237,35 @@ local function GetKeepsakeSelectionConfig()
             DebugPrint { Text = "COOP: bad config value KeepsakeSelection.Player2Keepsake, reset to empty" }
         end
         cfg.Player2Keepsake = ""
+    end
+    return cfg
+end
+
+local function GetAspectSelectionConfig()
+    if type(Config.AspectSelection) ~= "table" then
+        if type(DebugPrint) == "function" then
+            DebugPrint { Text = "COOP: bad config value AspectSelection, reset to defaults" }
+        end
+        Config.AspectSelection = {}
+    end
+    local cfg = Config.AspectSelection
+    if type(cfg.Enabled) ~= "boolean" then
+        if type(DebugPrint) == "function" then
+            DebugPrint { Text = "COOP: bad config value AspectSelection.Enabled, reset to false" }
+        end
+        cfg.Enabled = false
+    end
+    if type(cfg.Player2Weapon) ~= "string" then
+        if type(DebugPrint) == "function" then
+            DebugPrint { Text = "COOP: bad config value AspectSelection.Player2Weapon, reset to empty" }
+        end
+        cfg.Player2Weapon = ""
+    end
+    if type(cfg.Player2Aspect) ~= "number" then
+        if type(DebugPrint) == "function" then
+            DebugPrint { Text = "COOP: bad config value AspectSelection.Player2Aspect, reset to 1" }
+        end
+        cfg.Player2Aspect = 1
     end
     return cfg
 end
@@ -288,6 +379,7 @@ MainMenuAPIAddGamemode("Coop", function(name)
 
             local buttons = {}
             local RefreshSettings
+            local CommitSettings
 
             local function AddSettingsButton(reflectionName, onClick)
                 local button = CreateGUIComponentButton(screen)
@@ -304,7 +396,7 @@ MainMenuAPIAddGamemode("Coop", function(name)
             buttons.SafeMode = AddSettingsButton("mSafeModeButton", function()
                 Config.SafeMode = not Config.SafeMode
                 SafeMode.Apply(Config)
-                RefreshSettings()
+                CommitSettings()
                 if Config.Debug and Config.Debug.TwoPlayerLog then
                     local lines = ConfigDump.Dump(Config, true)
                     if lines then
@@ -317,67 +409,91 @@ MainMenuAPIAddGamemode("Coop", function(name)
             buttons.TextLabels = AddSettingsButton("mTextLabelsButton", function()
                 Config.TextAbovePlayersEnabled = not Config.TextAbovePlayersEnabled
                 if type(DebugPrint) == "function" then DebugPrint { Text = "COOP: TextAbovePlayersEnabled = " .. tostring(Config.TextAbovePlayersEnabled) } end
-                RefreshSettings()
+                CommitSettings()
             end)
             buttons.Player1Outline = AddSettingsButton("mPlayer1OutlineButton", function()
                 Config.Player1HasOutline = not Config.Player1HasOutline
                 if type(DebugPrint) == "function" then DebugPrint { Text = "COOP: Player1HasOutline = " .. tostring(Config.Player1HasOutline) } end
-                RefreshSettings()
+                CommitSettings()
             end)
             buttons.Player2Outline = AddSettingsButton("mPlayer2OutlineButton", function()
                 Config.Player2HasOutline = not Config.Player2HasOutline
                 if type(DebugPrint) == "function" then DebugPrint { Text = "COOP: Player2HasOutline = " .. tostring(Config.Player2HasOutline) } end
-                RefreshSettings()
+                CommitSettings()
             end)
             buttons.EnemyScaling = AddSettingsButton("mEnemyScalingButton", function()
                 local scaling = GetEnemyScalingConfig()
                 scaling.Enabled = not scaling.Enabled
                 if type(DebugPrint) == "function" then DebugPrint { Text = "COOP: EnemyScaling.Enabled = " .. tostring(scaling.Enabled) } end
-                RefreshSettings()
+                CommitSettings()
             end)
             buttons.EnemyHealth = AddSettingsButton("mEnemyHealthButton", function()
                 local scaling = GetEnemyScalingConfig()
                 scaling.EnemyHealthMultiplier = NextMultiplier(scaling.EnemyHealthMultiplier)
-                RefreshSettings()
+                CommitSettings()
             end)
             buttons.EnemyDamage = AddSettingsButton("mEnemyDamageButton", function()
                 local scaling = GetEnemyScalingConfig()
                 scaling.EnemyDamageMultiplier = NextMultiplier(scaling.EnemyDamageMultiplier)
-                RefreshSettings()
+                CommitSettings()
             end)
             buttons.EnemyPreset = AddSettingsButton("mEnemyPresetButton", function()
                 local presetConfig = GetEnemyScalingPresetConfig()
                 presetConfig.Enabled = true
                 presetConfig.Preset = ScalingPresets.CyclePreset(presetConfig.Preset)
                 ScalingPresets.ApplyPreset(GetEnemyScalingConfig(), presetConfig)
-                RefreshSettings()
+                CommitSettings()
             end)
             buttons.ReviveTimer = AddSettingsButton("mReviveTimerButton", function()
                 local rtConfig = GetReviveTimerConfig()
                 rtConfig.Enabled = not rtConfig.Enabled
-                RefreshSettings()
+                CommitSettings()
             end)
             buttons.SharedHealth = AddSettingsButton("mSharedHealthButton", function()
                 local shConfig = GetSharedHealthPoolConfig()
                 shConfig.Enabled = not shConfig.Enabled
-                RefreshSettings()
+                CommitSettings()
             end)
             buttons.Keepsake = AddSettingsButton("mKeepsakeButton", function()
                 local kConfig = GetKeepsakeSelectionConfig()
                 kConfig.Enabled = not kConfig.Enabled
-                RefreshSettings()
+                CommitSettings()
+            end)
+            buttons.Aspect = AddSettingsButton("mAspectButton", function()
+                local aConfig = GetAspectSelectionConfig()
+                aConfig.Enabled = not aConfig.Enabled
+                CommitSettings()
+            end)
+            buttons.Weapon = AddSettingsButton("mWeaponButton", function()
+                local aConfig = GetAspectSelectionConfig()
+                aConfig.Player2Weapon = NextWeapon(aConfig.Player2Weapon)
+                CommitSettings()
+            end)
+            buttons.AspectValue = AddSettingsButton("mAspectValueButton", function()
+                local aConfig = GetAspectSelectionConfig()
+                aConfig.Player2Aspect = NextAspect(aConfig.Player2Aspect)
+                CommitSettings()
             end)
             buttons.ReviveOnClear = AddSettingsButton("mReviveOnClearButton", function()
                 local rocConfig = GetReviveOnClearConfig()
                 rocConfig.Enabled = not rocConfig.Enabled
-                RefreshSettings()
+                CommitSettings()
             end)
             buttons.Back = AddSettingsButton("mBackButton", CloseSettings)
 
             screen:LoadDefenitions(SETTINGS_SCREEN_DEFINITIONS)
 
+            CommitSettings = function()
+                local ok, err = ConfigStore.Save(Config, ConfigStore.DefaultPath())
+                if not ok and type(DebugPrint) == "function" then
+                    DebugPrint { Text = "COOP: could not save user config: " .. tostring(err) }
+                end
+                RefreshSettings()
+            end
+
             RefreshSettings = function()
                 local scaling = GetEnemyScalingConfig()
+                local aspectConfig = GetAspectSelectionConfig()
                 local lootMode = tostring(Config.LootDelivery or "Shared")
 
                 if infoText and infoText.SetText then
@@ -396,6 +512,9 @@ MainMenuAPIAddGamemode("Coop", function(name)
                     { button = buttons.ReviveTimer, text = GetDisplayName { Text = "CoopMenu_ReviveTimer" } .. ": " .. OnOff(GetReviveTimerConfig().Enabled) },
                     { button = buttons.SharedHealth, text = GetDisplayName { Text = "CoopMenu_SharedHealth" } .. ": " .. OnOff(GetSharedHealthPoolConfig().Enabled) },
                     { button = buttons.Keepsake, text = GetDisplayName { Text = "CoopMenu_Keepsake" } .. ": " .. OnOff(GetKeepsakeSelectionConfig().Enabled) },
+                    { button = buttons.Aspect, text = GetDisplayName { Text = "CoopMenu_Aspect" } .. ": " .. OnOff(aspectConfig.Enabled) },
+                    { button = buttons.Weapon, text = GetDisplayName { Text = "CoopMenu_Weapon" } .. ": " .. GetWeaponLabel(aspectConfig.Player2Weapon) },
+                    { button = buttons.AspectValue, text = GetDisplayName { Text = "CoopMenu_AspectValue" } .. ": " .. tostring(aspectConfig.Player2Aspect) },
                     { button = buttons.ReviveOnClear, text = GetDisplayName { Text = "CoopMenu_ReviveOnClear" } .. ": " .. OnOff(GetReviveOnClearConfig().Enabled) },
                     { button = buttons.Back, text = GetDisplayName { Text = "CoopMenu_Back" } },
                 }

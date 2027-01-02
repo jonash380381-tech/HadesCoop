@@ -9,6 +9,7 @@ local ScalingPresets = H.load("game/scripts/ScalingPresets.lua")
 local ReviveTimer = H.load("game/scripts/ReviveTimer.lua")
 local SharedHealthPool = H.load("game/scripts/SharedHealthPool.lua")
 local KeepsakeSelection = H.load("game/scripts/KeepsakeSelection.lua")
+local AspectSelection = H.load("game/scripts/AspectSelection.lua")
 local MenuSections = H.load("game/scripts/MenuSections.lua")
 local SafeMode = H.load("game/scripts/SafeMode.lua")
 local ConfigDump = H.load("game/scripts/ConfigDump.lua")
@@ -25,14 +26,25 @@ config.EnemyScaling = {
     EnemyDamageMultiplier = 1.0,
 }
 
+local savedCount = 0
+local loadedPath = nil
+local ConfigStore = {
+    DefaultPath = function() return "test-user-config.txt" end,
+    Load = function(path) loadedPath = path; return nil end,
+    Apply = function() return 0 end,
+    Save = function() savedCount = savedCount + 1; return true end,
+}
+
 local modules = {
     ["config.lua"] = config,
+    ["ConfigStore.lua"] = ConfigStore,
     ["ScalingUtils.lua"] = ScalingUtils,
     ["NumberFormat.lua"] = NumberFormat,
     ["ScalingPresets.lua"] = ScalingPresets,
     ["ReviveTimer.lua"] = ReviveTimer,
     ["SharedHealthPool.lua"] = SharedHealthPool,
     ["KeepsakeSelection.lua"] = KeepsakeSelection,
+    ["AspectSelection.lua"] = AspectSelection,
     ["MenuSections.lua"] = MenuSections,
     ["SafeMode.lua"] = SafeMode,
     ["ConfigDump.lua"] = ConfigDump,
@@ -151,6 +163,24 @@ GetDisplayName = function(args)
         return "Enemy health"
     elseif args.Text == "CoopMenu_EnemyDamage" then
         return "Enemy damage"
+    elseif args.Text == "CoopMenu_Weapon" then
+        return "P2 weapon"
+    elseif args.Text == "CoopMenu_AspectValue" then
+        return "P2 aspect"
+    elseif args.Text == "CoopMenu_Default" then
+        return "Default"
+    elseif args.Text == "CoopMenu_WeaponSword" then
+        return "Sword"
+    elseif args.Text == "CoopMenu_WeaponSpear" then
+        return "Spear"
+    elseif args.Text == "CoopMenu_WeaponShield" then
+        return "Shield"
+    elseif args.Text == "CoopMenu_WeaponBow" then
+        return "Bow"
+    elseif args.Text == "CoopMenu_WeaponFist" then
+        return "Fists"
+    elseif args.Text == "CoopMenu_WeaponGun" then
+        return "Gun"
     elseif args.Text == "CoopMenu_On" then
         return "ON"
     elseif args.Text == "CoopMenu_Off" then
@@ -216,6 +246,8 @@ local p2OutlineButton = settings.reflections.mPlayer2OutlineButton
 local scalingButton = settings.reflections.mEnemyScalingButton
 local healthButton = settings.reflections.mEnemyHealthButton
 local damageButton = settings.reflections.mEnemyDamageButton
+local weaponButton = settings.reflections.mWeaponButton
+local aspectValueButton = settings.reflections.mAspectValueButton
 local backButton = settings.reflections.mBackButton
 local infoText = settings.reflections.mMessageText
 assert(labelsButton and labelsButton.kind == "button", "Labels button missing")
@@ -224,6 +256,8 @@ assert(p2OutlineButton and p2OutlineButton.kind == "button", "P2 outline button 
 assert(scalingButton and scalingButton.kind == "button", "Enemy scaling button missing")
 assert(healthButton and healthButton.kind == "button", "Enemy health button missing")
 assert(damageButton and damageButton.kind == "button", "Enemy damage button missing")
+assert(weaponButton and weaponButton.kind == "button", "Weapon button missing")
+assert(aspectValueButton and aspectValueButton.kind == "button", "Aspect value button missing")
 assert(backButton and backButton.kind == "button", "Back button missing")
 assert(infoText and infoText.kind == "textbox", "Settings info text missing")
 
@@ -234,6 +268,8 @@ assert(p2OutlineButton.text == "P2 outline: ON", "initial P2 outline text: " .. 
 assert(scalingButton.text == "Enemy scaling: OFF", "initial scaling text: " .. tostring(scalingButton.text))
 assert(healthButton.text == "Enemy health: 1.0x", "initial health text: " .. tostring(healthButton.text))
 assert(damageButton.text == "Enemy damage: 1.0x", "initial damage text: " .. tostring(damageButton.text))
+assert(weaponButton.text == "P2 weapon: Default", "initial weapon text: " .. tostring(weaponButton.text))
+assert(aspectValueButton.text == "P2 aspect: 1", "initial aspect text: " .. tostring(aspectValueButton.text))
 assert(backButton.text == "Back", "Back button text: " .. tostring(backButton.text))
 assert(infoText.text:find("Loot mode: RoomDuplicated", 1, true), "Loot mode must be shown: " .. tostring(infoText.text))
 assert(infoText.text:find("config.lua", 1, true), "Loot mode line must point to config.lua")
@@ -250,6 +286,8 @@ assert(labelsButton.text == "Labels above players: ON", "Labels text ON")
 labelsButton:Activate()
 assert(config.TextAbovePlayersEnabled == false, "Labels toggle OFF")
 assert(labelsButton.text == "Labels above players: OFF", "Labels text OFF")
+assert(loadedPath == "test-user-config.txt", "user config loaded from default path")
+assert(savedCount > 0, "menu changes saved to user config")
 
 p1OutlineButton:Activate()
 assert(config.Player1HasOutline == false and p1OutlineButton.text == "P1 outline: OFF", "P1 outline toggle")
@@ -281,6 +319,38 @@ assert(config.EnemyScaling.EnemyHealthMultiplier == 1.25 and healthButton.text =
 assert(config.EnemyScaling.EnemyDamageMultiplier == 1.0 and damageButton.text == "Enemy damage: 1.0x", "missing damage value normalized")
 damageButton:Activate()
 assert(config.EnemyScaling.EnemyDamageMultiplier == 1.25 and damageButton.text == "Enemy damage: 1.25x", "damage 1.25")
+
+-- ---------- player 2 weapon and aspect choices ----------
+weaponButton:Activate()
+assert(config.AspectSelection.Player2Weapon == "SwordWeapon", "weapon: first option")
+assert(weaponButton.text == "P2 weapon: Sword", "weapon label: " .. tostring(weaponButton.text))
+weaponButton:Activate()
+assert(config.AspectSelection.Player2Weapon == "SpearWeapon", "weapon: second option")
+assert(weaponButton.text == "P2 weapon: Spear", "weapon label: " .. tostring(weaponButton.text))
+weaponButton:Activate()
+assert(config.AspectSelection.Player2Weapon == "ShieldWeapon" and weaponButton.text == "P2 weapon: Shield", "weapon label Shield")
+weaponButton:Activate()
+assert(config.AspectSelection.Player2Weapon == "BowWeapon" and weaponButton.text == "P2 weapon: Bow", "weapon label Bow")
+weaponButton:Activate()
+assert(config.AspectSelection.Player2Weapon == "FistWeapon" and weaponButton.text == "P2 weapon: Fists", "weapon label Fists")
+weaponButton:Activate()
+assert(config.AspectSelection.Player2Weapon == "GunWeapon", "weapon: last option")
+assert(weaponButton.text == "P2 weapon: Gun", "weapon label: " .. tostring(weaponButton.text))
+weaponButton:Activate()
+assert(config.AspectSelection.Player2Weapon == "", "weapon: wraps to default")
+assert(weaponButton.text == "P2 weapon: Default", "weapon label wraps: " .. tostring(weaponButton.text))
+
+aspectValueButton:Activate()
+assert(config.AspectSelection.Player2Aspect == 2 and aspectValueButton.text == "P2 aspect: 2", "aspect 2")
+aspectValueButton:Activate()
+assert(config.AspectSelection.Player2Aspect == 3 and aspectValueButton.text == "P2 aspect: 3", "aspect 3")
+aspectValueButton:Activate()
+assert(config.AspectSelection.Player2Aspect == 4 and aspectValueButton.text == "P2 aspect: 4", "aspect 4")
+aspectValueButton:Activate()
+assert(config.AspectSelection.Player2Aspect == 1 and aspectValueButton.text == "P2 aspect: 1", "aspect wraps to 1")
+config.AspectSelection.Player2Aspect = 9
+aspectValueButton:Activate()
+assert(config.AspectSelection.Player2Aspect == 1, "bad aspect normalizes to 1")
 
 -- ---------- Back and cancel ----------
 backButton:Activate()
@@ -343,11 +413,19 @@ for _, key in ipairs({
     "EnemyScalingButton = {",
     "EnemyHealthButton = {",
     "EnemyDamageButton = {",
+    "WeaponButton = {",
+    "AspectValueButton = {",
     "BackButton = {",
     "CancelButton =",
     "CoopMenu_SettingsTitle",
 }) do
     assert(settingsDefs:find(key, 1, true), "settings sjson missing: " .. key)
+end
+
+-- Every settings button used in Lua must have a screen definition.
+local coopMenuSrc = ReadFile("game/scripts/CoopMenu.lua")
+for buttonName in coopMenuSrc:gmatch('AddSettingsButton%("m([%w_]+)"') do
+    assert(settingsDefs:find(buttonName .. " = {", 1, true), "settings sjson missing button definition: " .. buttonName)
 end
 
 local localization = ReadFile("game/scripts/Localization.sjson")
@@ -362,6 +440,17 @@ for _, localizedKey in ipairs({
     "CoopMenu_EnemyScaling",
     "CoopMenu_EnemyHealth",
     "CoopMenu_EnemyDamage",
+    "CoopMenu_Weapon",
+    "CoopMenu_AspectValue",
+    "CoopMenu_Default",
+    "CoopMenu_WeaponSword",
+    "CoopMenu_WeaponSpear",
+    "CoopMenu_WeaponShield",
+    "CoopMenu_WeaponBow",
+    "CoopMenu_WeaponFist",
+    "CoopMenu_WeaponGun",
+    "CoopMenu_Aspect",
+    "CoopMenu_SafeMode",
     "CoopMenu_On",
     "CoopMenu_Off",
     "CoopMenu_Back",

@@ -4,7 +4,7 @@
 local MenuSections = {}
 
 MenuSections.SECTIONS = {
-    { name = "Coop", entries = { "SafeMode", "TextLabels", "Player1Outline", "Player2Outline", "SharedHealth", "Keepsake", "ReviveTimer", "ReviveOnClear" } },
+    { name = "Coop", entries = { "SafeMode", "TextLabels", "Player1Outline", "Player2Outline", "SharedHealth", "Keepsake", "Aspect", "Weapon", "AspectValue", "ReviveTimer", "ReviveOnClear" } },
     { name = "Difficulty", entries = { "EnemyScaling", "EnemyHealth", "EnemyDamage", "EnemyPreset" } },
 }
 

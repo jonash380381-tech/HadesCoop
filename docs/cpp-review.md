@@ -32,7 +32,7 @@ Scope: `game/src` and `game/include`. Library code under `libs/` is excluded.
 - `AssignGamepad`: null checks on player and input. Safe.
 - `GetGamepad`: returns 255 on failure (uint8_t). Minor. Not changed.
 - `AssignController`: previously called `Instance()` without a check. Fixed.
-- `RemovePlayer`: raw `delete player` and direct `m_palyers[index] = nullptr`. WP11; left untouched, needs Hades symbol research.
+- `RemovePlayer`: raw `delete player` removed. No verified Hades symbol exists to remove a player, and the game allocates the object, so the mod must not free it. Now clears the slot only; the small Player object leaks on leave. `Instance()` null-checked.
 - `CreatePlayer`: previously dereferenced `Instance()` before null check. Fixed; `AddPlayer` result checked.
 - `GetPlayer`: previously dereferenced `Instance()` without a check. Fixed.
 - `GetInput`: checks bounds and returns null. Safe.
@@ -53,6 +53,6 @@ Scope: `game/src` and `game/include`. Library code under `libs/` is excluded.
 
 ## Left untouched (needs Hades symbol research / in-game)
 
-- `PlayerManagerExtension::RemovePlayer` raw `delete` (WP11).
+- `PlayerManagerExtension::RemovePlayer`: slot-only removal; Player object leaks (WP11). No verified Hades remove symbol.
 - `CoopContext::RemovePlayerUnit` calls `unit->Delete()` (game API).
 - All `SGG::*` game calls depend on symbols from `HookTable`.

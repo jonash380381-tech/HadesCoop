@@ -48,14 +48,16 @@ bool PlayerManagerExtension::HasPlayer(size_t index) {
     return GetPlayer(index) != nullptr;
 }
 
-// TODO use RemovePlayer from the game
+// The game has no verified symbol to remove a player. Do not call delete on a
+// player made by the game: the game allocates it, so the mod must not free it.
+// Clear the slot only. The small Player object leaks on leave (WP11).
 void PlayerManagerExtension::RemovePlayer(size_t index) {
-    auto *player = GetPlayer(index);
+    auto *instance = SGG::PlayerManager::Instance();
+    if (!instance)
+        return;
 
-    if (player) {
-        delete player;
-        SGG::PlayerManager::Instance()->m_palyers[index] = nullptr;
-    }
+    if (index < instance->m_palyers.size())
+        instance->m_palyers[index] = nullptr;
 }
 
 SGG::Player *PlayerManagerExtension::CreatePlayer(size_t index) {

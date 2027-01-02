@@ -78,6 +78,13 @@ local Config = {
         Enabled = false,
         Player2Keepsake = "",
     },
+    -- Per-player aspect/weapon selection: let Player 2 pick a different weapon.
+    -- Off by default: could surprise players expecting the default weapon.
+    AspectSelection = {
+        Enabled = false,
+        Player2Weapon = "",
+        Player2Aspect = 1,
+    },
     TextAbovePlayersEnabled = false;
     TextAbovePlayersParams = {
         -- CreateTextBox params

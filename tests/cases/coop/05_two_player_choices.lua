@@ -11,7 +11,8 @@ CoopCreatePlayerUnit = function() return 9001 end
 CoopControl = { InitControlSchemas = function() end, ResetAllPlayers = function() end }
 GameState = { LastAwardTrait = nil, LastAssistTrait = nil }
 WeaponSets = { HeroMeleeWeapons = { "WeaponSword" } }
-HeroEx = { CreateFreshHero = function() return { ObjectId = 999, Fresh = true, IsDead = false } end, GetGiftAndAssist = function() return nil, nil end, GetHeroWeaponFull = function() return nil, nil end }
+local lastCreateArgs
+HeroEx = { CreateFreshHero = function(args) lastCreateArgs = args; return { ObjectId = 999, Fresh = true, IsDead = false } end, GetGiftAndAssist = function() return nil, nil end, GetHeroWeaponFull = function() return nil, nil end }
 RunEx = { WasTheFirstRunStarted = function() return false end, IsRunEnded = function() return false end }
 GameModifed = { SetupAdditional = function() end }
 HeroContext = { SetDefaultHero = function() end, RunWithHeroContext = function(h, fn, ...) return fn(...) end }
@@ -22,12 +23,13 @@ AddOutline=function() end
 SetUntargetable=function() end
 SetUnitProperty=function() end
 
-Config = { KeepsakeSelection = { Enabled = false, Player2Keepsake = "" } }
+Config = { KeepsakeSelection = { Enabled = false, Player2Keepsake = "" }, AspectSelection = { Enabled = false, Player2Weapon = "", Player2Aspect = 1 } }
 local modules = {
     ["GameModifed.lua"] = GameModifed, ["HeroContext.lua"] = HeroContext, ["CoopControl.lua"] = CoopControl,
     ["HeroEx.lua"] = HeroEx, ["RunEx.lua"] = RunEx, ["PlayerVisibilityHelper.lua"] = PlayerVisibilityHelper,
     ["config.lua"] = Config,
     ["KeepsakeSelection.lua"] = (function() local ok,m=pcall(H.load,"game/scripts/KeepsakeSelection.lua") return ok and m or nil end)(),
+    ["AspectSelection.lua"] = (function() local ok,m=pcall(H.load,"game/scripts/AspectSelection.lua") return ok and m or nil end)(),
     ["TwoPlayerLog.lua"] = { Log = function() end },
 }
 ModRequire = function(path) local m=modules[path] if not m then error("unexpected: "..tostring(path)) end return m end
@@ -67,5 +69,23 @@ assert(SHP.ApplyDamage(100, 30) == 70, "pool damage")
 local cfg = KS.ClampConfig({ Enabled = true, Player2Keepsake = "HermesKeepsake" })
 assert(KS.GetKeepsake(cfg, 2) == "HermesKeepsake", "late joiner keepsake")
 assert(KS.GetKeepsake(cfg, 1) == nil, "p1 keeps default")
+
+-- aspect selection wiring: player 2 fresh hero gets chosen weapon and aspect
+Config.AspectSelection = { Enabled = true, Player2Weapon = "WeaponSword", Player2Aspect = 3 }
+CoopPlayers.CoopHeroes = {}
+CurrentRun = {}
+lastCreateArgs = nil
+assert(CoopPlayers.InitCoopUnit(2) ~= false, "init unit with aspect enabled")
+assert(lastCreateArgs ~= nil, "fresh hero created")
+assert(lastCreateArgs.weaponName == "WeaponSword", "chosen weapon passed")
+assert(lastCreateArgs.weaponVariant == 3, "chosen aspect passed")
+
+-- keepsake selection wiring uses the KeepsakeSelection sub-config
+Config.KeepsakeSelection = { Enabled = true, Player2Keepsake = "HermesKeepsake" }
+CoopPlayers.CoopHeroes = {}
+CurrentRun = {}
+lastCreateArgs = nil
+assert(CoopPlayers.InitCoopUnit(2) ~= false, "init unit with keepsake enabled")
+assert(lastCreateArgs.keepsake == "HermesKeepsake", "chosen keepsake passed")
 
 print("PASS two-player choices")

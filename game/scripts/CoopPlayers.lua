@@ -19,6 +19,8 @@ local PlayerVisibilityHelper = ModRequire "PlayerVisibilityHelper.lua"
 local Config = ModRequire "config.lua"
 ---@type KeepsakeSelection
 local KeepsakeSelection = ModRequire "KeepsakeSelection.lua"
+---@type AspectSelection
+local AspectSelection = ModRequire "AspectSelection.lua"
 ---@type TwoPlayerLog
 local TwoPlayerLog = ModRequire "TwoPlayerLog.lua"
 
@@ -182,6 +184,27 @@ function CoopPlayers.RestoreSavedHero(playerId)
     end
 end
 
+local function GetFreshHeroChoices(playerId)
+    local keepsake = GameState.LastAwardTrait
+    local weaponName = WeaponSets.HeroMeleeWeapons[1]
+    local weaponVariant = 1
+    if playerId ~= 2 then
+        return keepsake, weaponName, weaponVariant
+    end
+    local ks = KeepsakeSelection.GetKeepsake(Config.KeepsakeSelection, playerId)
+    if ks ~= nil then
+        keepsake = ks
+        TwoPlayerLog.Log("keepsake_picked", playerId, "fresh_hero", ks)
+    end
+    local ws = AspectSelection.GetWeapon(Config.AspectSelection, playerId, WeaponSets.HeroMeleeWeapons)
+    if ws ~= nil then
+        weaponName = ws
+        weaponVariant = AspectSelection.GetAspect(Config.AspectSelection, playerId)
+        TwoPlayerLog.Log("aspect_picked", playerId, "fresh_hero", ws)
+    end
+    return keepsake, weaponName, weaponVariant
+end
+
 function CoopPlayers.InitCoopUnit(playerId)
     local unit = CoopCreatePlayerUnit(playerId)
 
@@ -191,19 +214,12 @@ function CoopPlayers.InitCoopUnit(playerId)
 
     local hero = CoopPlayers.CoopHeroes[playerId]
     if not hero then
-        local keepsake = GameState.LastAwardTrait
-        if playerId == 2 then
-            local ks = KeepsakeSelection.GetKeepsake(Config, playerId)
-            if ks ~= nil then
-                keepsake = ks
-                TwoPlayerLog.Log("keepsake_picked", playerId, "InitCoopUnit", ks)
-            end
-        end
+        local keepsake, weaponName, weaponVariant = GetFreshHeroChoices(playerId)
         hero = HeroEx.CreateFreshHero{
             keepsake = keepsake;
             assist = GameState.LastAssistTrait;
-            weaponName = WeaponSets.HeroMeleeWeapons[1];
-            weaponVariant = 1;
+            weaponName = weaponName;
+            weaponVariant = weaponVariant;
         }
     end
 
@@ -272,16 +288,12 @@ function CoopPlayers.CoopInit()
     if RunEx.IsRunEnded() then
         -- Create fresh hero for all players
         for playerId = 2, CoopPlayers.GetPlayersCount() do
-            local keepsake = GameState.LastAwardTrait
-            local ks = KeepsakeSelection.GetKeepsake(Config, playerId)
-            if ks ~= nil then
-                keepsake = ks
-            end
+            local keepsake, weaponName, weaponVariant = GetFreshHeroChoices(playerId)
             CoopPlayers.CoopHeroes[playerId] = HeroEx.CreateFreshHero {
                 keepsake = keepsake,
                 assist = GameState.LastAssistTrait,
-                weaponName = WeaponSets.HeroMeleeWeapons[1],
-                weaponVariant = 1,
+                weaponName = weaponName,
+                weaponVariant = weaponVariant,
             }
         end
     else

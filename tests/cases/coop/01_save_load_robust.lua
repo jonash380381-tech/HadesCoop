@@ -23,11 +23,12 @@ AddOutline = function() end
 SetUntargetable = function() end
 SetUnitProperty = function() end
 
-Config = { KeepsakeSelection = { Enabled = false, Player2Keepsake = "" } }
+Config = { KeepsakeSelection = { Enabled = false, Player2Keepsake = "" }, AspectSelection = { Enabled = false, Player2Weapon = "", Player2Aspect = 1 } }
 local modules = {
     ["GameModifed.lua"] = GameModifed,
     ["config.lua"] = Config,
     ["KeepsakeSelection.lua"] = (function() local ok,m=pcall(H.load,"game/scripts/KeepsakeSelection.lua") return ok and m or nil end)(),
+    ["AspectSelection.lua"] = (function() local ok,m=pcall(H.load,"game/scripts/AspectSelection.lua") return ok and m or nil end)(),
     ["TwoPlayerLog.lua"] = { Log = function() end },
     ["HeroContext.lua"] = HeroContext,
     ["CoopControl.lua"] = CoopControl,

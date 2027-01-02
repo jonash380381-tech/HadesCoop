@@ -51,17 +51,19 @@ for _, line in ipairs(coopLines) do
 end
 
 local allPass = true
+local passCount = 0
 for step = 1, 15 do
     local marker = markers[step]
     local present = marker and text:find(marker, 1, true) ~= nil
-    if not present then
+    if present then
+        passCount = passCount + 1
+        io.write(string.format("Step %02d: PASS\n", step))
+    else
         allPass = false
         io.write(string.format("Step %02d: FAIL (missing '%s')\n", step, marker))
-    else
-        io.write(string.format("Step %02d: PASS\n", step))
     end
 end
-
+io.write(string.format("\nSteps passed: %d/15\n", passCount))
 io.write("\nCOOP: lines found: " .. #coopLines .. "\n")
 for _, line in ipairs(coopLines) do
     io.write("  " .. line .. "\n")

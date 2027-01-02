@@ -22,6 +22,7 @@
 - Fixed audio: player 2 actions now play at player 2 position; added AudioRouter with per-frame cap.
 - Added config dump and safe mode switch.
 - Added integration smoke test covering combined features.
+- WP11 C++ cleanup: `PlayerManagerExtension::RemovePlayer` no longer calls raw `delete` on a game-owned player. The slot is cleared only; the Player object leaks. Needs Windows build and game check.
 
 ## 0.4.4
 
